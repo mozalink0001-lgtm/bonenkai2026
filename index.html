@@ -54,8 +54,17 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 @keyframes rise{from{opacity:0;transform:translateY(36px)}}
 
 /* ---------- nav ---------- */
-.nav{position:absolute;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:env(safe-area-inset-top,0px);background:rgba(7,6,7,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(226,191,114,.28);box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.menu{display:flex;gap:8px;margin-left:auto}
+.menu a{display:block;color:var(--fg);white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1;padding:10px 16px;border-radius:999px;border:1px solid rgba(226,191,114,.38);background:rgba(255,255,255,.05);transition:background .2s,color .2s,border-color .2s}
+.menu a:hover{border-color:var(--gold);color:var(--gold-hi)}
+.menu a.on{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.menu a.cp{border-color:var(--wine-hi);background:rgba(179,39,63,.22)}
+.menu a.cp.on{background:var(--wine-hi);border-color:var(--wine-hi);color:#fff}
+.nav-cta{background:linear-gradient(100deg,var(--gold),var(--gold-hi));color:var(--bg);font-weight:900;padding:10px 20px;font-size:14px;letter-spacing:.12em;border-radius:999px;white-space:nowrap;line-height:1}
+.nav-cta:hover{filter:brightness(1.08)}
+section[id],#place,#vault{scroll-margin-top:84px}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px;max-width:none}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--f-num);font-weight:600;letter-spacing:.3em;font-size:14px}
 .brand img{width:28px}
 .draft{font-family:var(--f-num);font-weight:600;font-size:11px;letter-spacing:.3em;color:var(--bg);background:var(--gold);padding:2px 8px 2px 10px}
@@ -292,7 +301,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 
 /* ---------- timetable ---------- */
 .night{background:var(--panel);border-top:1px solid var(--line)}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
 .tl li{min-width:0;padding:20px 16px;border:1px solid var(--line);background:var(--bg)}
 .tl time{display:block;font-family:var(--f-num);font-weight:900;font-size:36px;line-height:1}
 .tl b{display:block;font-family:var(--f-disp);font-weight:400;font-size:15px;margin-top:12px;letter-spacing:.04em}
@@ -350,6 +359,7 @@ h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 .coupon small{font-family:var(--f-num);font-weight:600;font-size:12px;letter-spacing:.24em;color:var(--gold)}
 .coupon b{font-family:var(--f-disp);font-weight:400;font-size:24px;line-height:1.3}
 .coupon .cond{font-size:12px;color:#C2BAB0}
+.coupon .exp{display:block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.04em}
 .coupon .live{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:10px;padding-bottom:0;border-top:1px dashed rgba(226,191,114,.45);font-family:var(--f-num);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--gold-hi);font-variant-numeric:tabular-nums}
 .coupon .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5FD38A;margin-right:7px;animation:blink 1s steps(1,end) infinite}
 .vault-note{grid-column:1/-1;margin:0;font-size:12px;color:var(--mute)}
@@ -418,6 +428,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   body{font-size:14.5px}
   .sec{padding-block:80px}
   .brand span{display:none}
+  .nav .wrap{height:auto;flex-wrap:wrap;row-gap:8px;padding-top:10px;padding-bottom:10px}
+  .nav .wrap .nav-cta{margin-left:auto;padding:9px 18px;font-size:13px}
+  .menu{order:3;width:calc(100% + var(--gut) + var(--gut-r));margin:0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut));padding:0 var(--gut-r) 0 var(--gut);overflow-x:auto;gap:7px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .menu::-webkit-scrollbar{display:none}
+  .menu a{font-size:13px;padding:9px 13px}
+  section[id],#place,#vault{scroll-margin-top:118px}
   .hero{padding-block:100px 80px}
   .beam{width:80vw}
   .hero .beam.b2,.finale .beam.b5{display:none}
@@ -467,6 +483,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .flakes,.beam,.pc .stage::after{display:none}
 }
+.tile{aspect-ratio:auto;min-height:118px;cursor:default;gap:10px}
+.tile .n{color:var(--gold)}
+.tile .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .nm b{font-family:var(--f-disp);font-weight:400;font-size:clamp(13px,1.35vw,16px);line-height:1.35;color:var(--fg);letter-spacing:.02em}
+.tile .nm small{font-size:11.5px;line-height:1.45;color:var(--mute)}
+.tile.main{border-color:rgba(226,191,114,.6);background:linear-gradient(135deg,#2A2010,var(--panel-2))}
+.tile.main .nm b,.tile.last .nm b{color:var(--gold-hi)}
+.tile.last .n{color:var(--wine-hi)}
+@media (max-width:680px){.b-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tile{min-height:100px}.tile .nm b{font-size:13.5px}}
 </style>
 
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
@@ -475,6 +500,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="ページの先頭へ"><img src="img/logo-mark.png" alt=""><span>MOZA-LINK</span></a>
+    <nav class="menu" aria-label="ページ内メニュー">
+      <a href="#prizes">景品</a>
+      <a href="#info">料金・支払い</a>
+      <a href="#place">会場</a>
+      <a href="#timeline">当日の流れ</a>
+      <a class="cp" href="#vault">参加者限定クーポン</a>
+      <a href="#faq">Q&amp;A</a>
+    </nav>
+    <a class="nav-cta" href="https://lin.ee/xCb9TLN" target="_blank" rel="noopener">予約</a>
   </div>
 </header>
 
@@ -510,7 +544,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <a class="btn js-burst" href="https://lin.ee/xCb9TLN" target="_blank" rel="noopener">予約はこちら <span class="arrow"></span></a>
         <a class="btn btn-ghost" href="#prizes">景品を見る</a>
       </div>
-      <p class="deadline">予約は定員になり次第締め切り ／ 参加費のお振込み期日 <b>11月30日（月）</b>（あと<span id="dl-days">--</span>日）</p>
+      <p class="deadline">予約は定員になり次第締め切り ／ 参加費は<b>事前のお振込み</b>をお願いします（間に合わない方は当日受付で現金もOK）</p>
     </div>
   </section>
 
@@ -612,7 +646,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <div class="stage"><span class="rev">PRIZE</span>
             <svg viewBox="0 0 200 150" aria-hidden="true"><path fill="currentColor" d="M74 14 L48 22 L18 46 L34 70 L54 58 L54 140 L146 140 L146 58 L166 70 L182 46 L152 22 L126 14 C120 28 80 28 74 14 Z"/></svg>
           </div>
-          <div class="body"><span class="rank">APPAREL ✦ 4名</span><h3>MOZA-LINK オリジナルTシャツ</h3><p>11月14日の大会でお披露目した、MOZA-LINKのオリジナルTシャツです。4名に当たります。</p></div>
+          <div class="body"><span class="rank">APPAREL ✦ 3名</span><h3>MOZA-LINK オリジナルTシャツ</h3><p>11月14日の大会でお披露目した、MOZA-LINKのオリジナルTシャツです。3名に当たります。</p></div>
         </article>
       </div>
 
@@ -634,25 +668,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </section>
 
   <!-- BOARD -->
-  <section class="sec board" id="board">
-    <div class="wrap">
-      <div class="head rv">
-        <span class="en">On the night</span>
-        <h2>当日は、このページが景品ボードに</h2>
-        <p>ビンゴが出るたびに、みんなのスマホで景品が「当選済み」に変わっていきます。</p>
-      </div>
-      <div class="b-head">
-        <div class="b-left"><b id="b-left">20</b>REMAINING</div>
-        <button class="link-btn" type="button" id="b-reset">デモをリセット</button>
-      </div>
-      <div class="b-grid" id="b-grid"></div>
-      <div class="b-note">
-        <span>デモ：番号をタップすると当選済みに変わります（この画面だけの表示です）。</span>
-        <span>本番は運営が操作し、全員の画面に反映されます。</span>
-      </div>
-    </div>
-  </section>
-
   <!-- INFO -->
   <section class="sec" id="info">
     <div class="wrap">
@@ -665,15 +680,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <dl class="facts rv">
           <div><dt>DATE</dt><dd>2026年12月11日（金）</dd></div>
           <div><dt>TIME</dt><dd>19:30 – 22:30<small>受付は19:00から</small></dd></div>
-          <div><dt>PLACE</dt><dd>Safari<small>心斎橋・アメ村　<a href="https://maps.app.goo.gl/zn9q2dG7NTBnebv77?g_st=ic" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px">Googleマップ</a></small></dd></div>
-          <div><dt>FEE</dt><dd><div class="fee"><span><small>男性</small>¥6,000</span><span><small>女性</small>¥4,000</span></div><small>飲み放題（2時間）・お食事付き</small></dd></div>
+          <div id="place"><dt>PLACE</dt><dd>Safari<small>心斎橋・アメ村　<a href="https://maps.app.goo.gl/zn9q2dG7NTBnebv77?g_st=ic" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px">Googleマップ</a></small></dd></div>
+          <div><dt>FEE</dt><dd><div class="fee"><span><small>男性</small>¥6,000</span><span><small>女性</small>¥4,000</span></div><small>飲み放題（2.5時間）・お食事付き</small></dd></div>
           <div><dt>SEATS</dt><dd>80名<small>状況により最大100名まで。定員になり次第、予約を締め切ります</small></dd></div>
-          <div><dt>PAYMENT</dt><dd>銀行振込（事前決済）<small>お振込み期日 11月30日（月）</small></dd></div>
+          <div><dt>PAYMENT</dt><dd>銀行振込（事前）<small>お振込みが間に合わない方は、当日受付で現金でもお支払いいただけます</small></dd></div>
         </dl>
         <div class="rv">
           <ol class="steps">
             <li><div><b>公式LINEから予約</b></div></li>
-            <li><div><b>参加費を振り込む（事前決済）</b><p>下記の振込先へ、<em>11月30日（月）まで</em>にお振込みください。</p></div></li>
+            <li><div><b>参加費を振り込む</b><p>下記の振込先へ、<em>できるだけ事前に</em>お振込みください。間に合わない方は、当日受付で現金でもOKです。</p></div></li>
             <li><div><b>当日、会場へ</b><p>受付で名前を伝えるだけ。ひとりでの参加も歓迎です。</p></div></li>
           </ol>
           <div class="bank">
@@ -684,7 +699,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
               <dt>口座</dt><dd>普通 7692249</dd>
               <dt>名義</dt><dd>ハヤミズ キョウヘイ</dd>
             </dl>
-            <p>お振込みは11月30日（月）までにお願いします。</p>
+            <p>お振込みの名前は、予約したときのお名前でお願いします。</p>
           </div>
         </div>
       </div>
@@ -701,10 +716,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       </div>
       <ol class="tl rv">
         <li><time>19:00</time><b>受付</b><p>ビンゴカードを受け取る</p></li>
-        <li><time>19:30</time><b>乾杯</b><p>飲み放題スタート（2時間）</p></li>
-        <li class="hot"><time>20:45</time><b>ビンゴ大会</b><p>豪華景品がずらり</p></li>
-        <li class="hot"><time>21:50</time><b>ラストワン賞</b><p>シークレット景品</p></li>
+        <li><time>19:30</time><b>乾杯</b><p>飲み放題スタート（2.5時間）</p></li>
+        <li class="hot"><time>21:00</time><b>ビンゴ大会</b><p>豪華景品がずらり</p></li>
+        <li class="hot"><time>22:00</time><b>ラストワン賞</b><p>シークレット景品</p></li>
         <li><time>22:10</time><b>合言葉の発表</b><p>クーポンを公開</p></li>
+        <li><time>22:15</time><b>集合写真</b><p>代表あいさつ</p></li>
         <li><time>22:30</time><b>お開き</b><p>また来年</p></li>
       </ol>
     </div>
@@ -762,8 +778,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <button class="link-btn" type="button" id="relock" hidden>確認用：もう一度ロックする</button>
         </div>
         <div class="coupons" id="coupons" hidden>
-          <div class="coupon" data-coupon="unite"><small>美容院 UNITE</small><b>全メニュー 20%OFF</b><span class="cond">3回のご来店まで使えます。はじめての方は初回30%OFF</span><div class="kind" role="group" aria-label="UNITEに来たことがあるか"><button type="button" data-kind="new">はじめて</button><button type="button" data-kind="repeat">来たことがある</button></div><div class="stamps"><button type="button" class="stamp"><em>1回目</em><b class="pct">--</b><span class="st"></span></button><button type="button" class="stamp"><em>2回目</em><b class="pct">--</b><span class="st"></span></button><button type="button" class="stamp"><em>3回目</em><b class="pct">--</b><span class="st"></span></button></div><div class="live"><span><i></i>LIVE</span><span class="clock">--</span></div></div>
-          <div class="coupon" data-coupon="kumamoto"><small>焼肉 熊本亭</small><b>お会計から 20%OFF</b><span class="cond">お会計のときに、お店の人にタップしてもらってください</span><div class="stamps one"><button type="button" class="stamp"><em>ご利用</em><b class="pct">--</b><span class="st"></span></button></div><div class="live"><span><i></i>LIVE</span><span class="clock">--</span></div></div>
+          <div class="coupon" data-coupon="unite"><small>美容院 UNITE</small><b>全メニュー 20%OFF</b><span class="cond">3回のご来店まで使えます。はじめての方は初回30%OFF</span><span class="exp">有効期限 2027年3月31日まで</span><div class="kind" role="group" aria-label="UNITEに来たことがあるか"><button type="button" data-kind="new">はじめて</button><button type="button" data-kind="repeat">来たことがある</button></div><div class="stamps"><button type="button" class="stamp"><em>1回目</em><b class="pct">--</b><span class="st"></span></button><button type="button" class="stamp"><em>2回目</em><b class="pct">--</b><span class="st"></span></button><button type="button" class="stamp"><em>3回目</em><b class="pct">--</b><span class="st"></span></button></div><div class="live"><span><i></i>LIVE</span><span class="clock">--</span></div></div>
+          <div class="coupon" data-coupon="kumamoto"><small>焼肉 熊本亭</small><b>お会計から 20%OFF</b><span class="cond">お会計のときに、お店の人にタップしてもらってください</span><span class="exp">有効期限 2027年3月31日まで</span><div class="stamps one"><button type="button" class="stamp"><em>ご利用</em><b class="pct">--</b><span class="st"></span></button></div><div class="live"><span><i></i>LIVE</span><span class="clock">--</span></div></div>
         </div>
         <p class="vault-note">一度開けると、このスマホでは次から合言葉なしでクーポンが表示されます。</p>
       </div>
@@ -781,9 +797,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <li class="qa"><span class="q">Q</span><h3>ひとりでも参加できますか？</h3><span class="a">A</span><p>はい、ひとりでの参加も歓迎しています。当日は運営メンバーから声をかけるので、輪に入りやすい雰囲気です。</p></li>
         <li class="qa"><span class="q">Q</span><h3>MOZA-LINKのイベントに来たことがなくても大丈夫？</h3><span class="a">A</span><p>大丈夫です。友だちの紹介での参加も大歓迎です。</p></li>
         <li class="qa"><span class="q">Q</span><h3>ビンゴの景品はどんなものがありますか？</h3><span class="a">A</span><p>超豪華景品から、ちょっと笑える景品までたくさん用意しています。中身は公開日に合わせて、このページで少しずつ発表します。</p></li>
-        <li class="qa"><span class="q">Q</span><h3>支払いはどうすればいいですか？</h3><span class="a">A</span><p>公式LINEで予約したあと、銀行振込で事前にお支払いください。お振込みの期日は11月30日（月）です。</p></li>
-        <li class="qa"><span class="q">Q</span><h3>仕事で遅れそうです。途中からでも参加できますか？</h3><span class="a">A</span><p>大丈夫です。ビンゴ大会は20:45ごろからなので、それまでに着けば景品のチャンスもあります。</p></li>
-        <li class="qa"><span class="q">Q</span><h3>飲み放題とお食事はどんな内容ですか？</h3><span class="a">A</span><p>飲み放題は2時間です。お食事は大皿で出てくるので、好きなものを取り分けて食べてください。</p></li>
+        <li class="qa"><span class="q">Q</span><h3>支払いはどうすればいいですか？</h3><span class="a">A</span><p>公式LINEで予約したあと、銀行振込で事前にお支払いください。お振込みが間に合わない方は、当日受付で現金でもお支払いいただけます。</p></li>
+        <li class="qa"><span class="q">Q</span><h3>仕事で遅れそうです。途中からでも参加できますか？</h3><span class="a">A</span><p>大丈夫です。ビンゴ大会は21:00ごろからなので、それまでに着けば景品のチャンスもあります。</p></li>
+        <li class="qa"><span class="q">Q</span><h3>飲み放題とお食事はどんな内容ですか？</h3><span class="a">A</span><p>飲み放題は2.5時間です。お食事は大皿で出てくるので、好きなものを取り分けて食べてください。</p></li>
       </ul>
     </div>
   </section>
@@ -798,7 +814,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="wrap rv">
       <span class="en">See you on</span>
       <h2 class="foil">12.11</h2>
-      <p>予約は公式LINEから。定員になり次第締め切ります。参加費のお振込みは11月30日（月）までにお願いします。</p>
+      <p>予約は公式LINEから。定員になり次第締め切ります。参加費はできるだけ事前のお振込みをお願いします。</p>
       <div class="links">
         <a class="btn js-burst" href="https://lin.ee/xCb9TLN" target="_blank" rel="noopener">予約はこちら <span class="arrow"></span></a>
         <a class="btn btn-ghost" href="https://www.instagram.com/mozalink.osaka/" target="_blank" rel="noopener">INSTAGRAM <span class="arrow"></span></a>
@@ -879,7 +895,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     var now = new Date(), s = Math.floor(Math.max(0, EVENT - now) / 1000);
     setNum('d', pad(Math.floor(s / 86400))); setNum('h', pad(Math.floor(s % 86400 / 3600)));
     setNum('m', pad(Math.floor(s % 3600 / 60))); setNum('s', pad(s % 60));
-    document.getElementById('dl-days').textContent = Math.max(0, Math.ceil((DEADLINE - now) / 86400000));
   }
   tick(); setInterval(tick, 1000);
 
@@ -996,30 +1011,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     }).observe(document.getElementById('lastone'));
   }
   document.getElementById('lastone').addEventListener('click', function(e){ burst(e.clientX, e.clientY, 60); });
-
-  // ---- 景品ボード（デモ）----
-  var grid = document.getElementById('b-grid'), leftEl = document.getElementById('b-left');
-  function updateLeft(){ leftEl.textContent = grid.querySelectorAll('.tile:not(.won)').length; }
-  for (var k = 0; k < 20; k++) {
-    (function(i){
-      var t = document.createElement('button');
-      t.type = 'button'; t.className = 'tile' + (i === 19 ? ' last' : '');
-      t.setAttribute('aria-pressed', 'false');
-      t.innerHTML = '<span class="n">' + pad(i + 1) + '</span><span class="t">' + (i === 0 ? 'MAIN' : i === 1 ? 'SECOND' : i === 19 ? 'LAST ONE' : 'PRIZE') + '</span>';
-      t.addEventListener('click', function(e){
-        var won = t.classList.toggle('won');
-        t.setAttribute('aria-pressed', won ? 'true' : 'false');
-        t.classList.remove('pop'); void t.offsetWidth;
-        if (won) { t.classList.add('pop'); var r = t.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, i === 19 ? 160 : 50); }
-        updateLeft();
-      });
-      grid.appendChild(t);
-    })(k);
-  }
-  document.getElementById('b-reset').addEventListener('click', function(){
-    grid.querySelectorAll('.tile').forEach(function(t){ t.classList.remove('won','pop'); t.setAttribute('aria-pressed','false'); });
-    updateLeft();
-  });
 
   // ---- 合言葉とクーポン ----
   // 合言葉そのものはページに書かず、ハッシュ値だけを持つ（ひらがな・全角数字で入れても通るようにそろえてから比べる）
@@ -1139,6 +1130,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     });
   }, { passive: true });
 })();
+
+// ---- メニューバー：スクロールしたら背景をつける ----
+(function(){var links=[].slice.call(document.querySelectorAll('.menu a'));var targets=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function u(){var y=window.scrollY+140,cur=-1;targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=i});
+links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+var on=links[cur];if(on&&window.innerWidth<=680){var m=on.parentNode,l=on.offsetLeft-16;if(l<m.scrollLeft||on.offsetLeft+on.offsetWidth>m.scrollLeft+m.clientWidth)m.scrollTo({left:l,behavior:'smooth'})}}
+u();window.addEventListener('scroll',u,{passive:true});})();
 </script>
 
 </body></html>
